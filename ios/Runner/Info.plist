@@ -30,6 +30,15 @@
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+	<key>NSCameraUsageDescription</key>
+    <string>需要相机权限来拍摄照片</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>需要相册权限来选择照片</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>需要相册权限来保存照片</string>
+	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
@@ -37,9 +46,6 @@
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>

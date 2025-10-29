@@ -1,6 +1,11 @@
-import 'package:aidex_flutter/presentation/pages/home_page.dart';
+import 'package:aidex_flutter/presentation/pages/home/home_page.dart';
+import 'package:aidex_flutter/presentation/pages/ir/camera_page.dart';
+import 'package:aidex_flutter/presentation/pages/ir/ir_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+    GlobalKey<ScaffoldMessengerState>();
 
 void main() {
   SystemChrome.setSystemUIOverlayStyle(
@@ -28,27 +33,34 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: CurvedBottomBarDemo(),
+      scaffoldMessengerKey: scaffoldMessengerKey,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => CurvedBottomBar(),
+        '/irPage': (context) => IRPage(),
+        '/cameraPage': (context) => CustomCameraScreen(),
+        '/homePage': (context) => HomePage(),
+      },
     );
   }
 }
 
-class CurvedBottomBarDemo extends StatefulWidget {
-  const CurvedBottomBarDemo({super.key});
+class CurvedBottomBar extends StatefulWidget {
+  const CurvedBottomBar({super.key});
 
   @override
-  CurvedBottomBarDemoState createState() => CurvedBottomBarDemoState();
+  CurvedBottomBarState createState() => CurvedBottomBarState();
 }
 
-class CurvedBottomBarDemoState extends State<CurvedBottomBarDemo> {
-  int _currentIndex = 2;
+class CurvedBottomBarState extends State<CurvedBottomBar> {
+  int _currentIndex = 0;
 
   final _pages = const [
-    Center(child: Text('🏠 Home')),
-    Center(child: Text('🧭 Discovery')),
+    // Center(child: Text('🏠 Home')),
+    // Center(child: Text('🧭 Discovery')),
     Center(child: HomePage()),
-    Center(child: Text('💬 Message')),
-    Center(child: Text('👤 Profile')),
+    // Center(child: Text('💬 Message')),
+    // Center(child: Text('👤 Profile')),
   ];
 
   @override
@@ -71,11 +83,11 @@ class CurvedBottomBarDemoState extends State<CurvedBottomBarDemo> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildTab(Icons.home, "TAB1", 0),
-                _buildTab(Icons.map, "TAB2", 1),
-                _buildTab(Icons.publish, "首页", 2),
-                _buildTab(Icons.message, "TAB3", 3),
-                _buildTab(Icons.person, "TAB4", 4),
+                // _buildTab(Icons.home, "TAB1", 0),
+                // _buildTab(Icons.map, "TAB2", 1),
+                _buildTab(Icons.add, "事件记录", 0),
+                // _buildTab(Icons.message, "TAB3", 3),
+                // _buildTab(Icons.person, "TAB4", 4),
               ],
             ),
           ),
@@ -141,7 +153,7 @@ class BottomNavPainter extends CustomPainter {
 
     path.quadraticBezierTo(
       size.width * 0.5,
-      -38, // -40 控制中间凸起的高度
+      0, // -40 控制中间凸起的高度
       size.width * 0.5 + 30,
       0,
     );

@@ -3,14 +3,18 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+import '../../../common/snackbar_util.dart';
+import '../../widgets/actionbar.dart';
+
+
+class IRPage extends StatefulWidget {
+  const IRPage({super.key});
 
   @override
-  HomePageState createState() => HomePageState();
+  IRPageState createState() => IRPageState();
 }
 
-class HomePageState extends State<HomePage> {
+class IRPageState extends State<IRPage> {
   XFile? _selectedImage;
   String? _imagePath;
   final ImagePicker _picker = ImagePicker();
@@ -30,6 +34,7 @@ class HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: ActionBar(title: "图片识别"),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -160,15 +165,16 @@ class HomePageState extends State<HomePage> {
             _selectedImage = image;
             _imagePath = image.path;
           });
-          _showSnackBar('照片拍摄成功');
+          if (context.mounted) {
+            showSnackBar('照片拍摄成功');
+          }
         }
       } else {
-        _showSnackBar('需要相机权限才能拍照');
+        showSnackBar('需要相机权限才能拍照');
         _openAppSettings();
       }
     } catch (e) {
-      print('拍照错误: $e');
-      _showSnackBar('拍照失败: $e');
+      showSnackBar('拍照失败: $e');
     }
   }
 
@@ -206,30 +212,20 @@ class HomePageState extends State<HomePage> {
             _selectedImage = image;
             _imagePath = image.path;
           });
-          _showSnackBar('图片选择成功');
+          showSnackBar('图片选择成功');
         }
       } else {
-        _showSnackBar('需要存储权限才能选择图片');
+        showSnackBar('需要存储权限才能选择图片');
         _openAppSettings();
       }
     } catch (e) {
-      print('选择图片错误: $e');
-      _showSnackBar('选择图片失败: $e');
+      showSnackBar('选择图片失败: $e');
     }
   }
 
   void _openAppSettings() {
     openAppSettings().catchError((e) {
-      print('打开设置失败: $e');
+      showSnackBar('打开设置失败: $e');
     });
-  }
-
-  void _showSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 2),
-      ),
-    );
   }
 }
